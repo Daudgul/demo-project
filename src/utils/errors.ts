@@ -1,0 +1,20 @@
+import { STATUS_CODES } from "http";
+
+export class AppError extends Error{
+    public statusCode: number;
+    constructor(message: string, statusCode= 500)
+    super(message);
+    this.statusCode = statusCode;
+    Object.setPrototypeOf(this, new.target.prototype)
+}
+
+export class ValidationError extends AppError {
+    constructor(message: string){
+        super(message, 400)
+    }
+}
+export class NotFoundError extends AppError {
+    constructor(message: string){
+        super(message, 400)
+    }
+}
